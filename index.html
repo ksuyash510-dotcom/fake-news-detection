@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            background: #ffffff;
+            padding: 25px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #1976d2;
+            box-shadow: 0 0 5px rgba(25,118,210,0.5);
+        }
+
+        button {
+            padding: 12px 18px;
+            margin-top: 12px;
+            margin-right: 8px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .check-btn {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: #37474f;
+        }
+
+        .verify-buttons button {
+            background-color: #1565c0;
+            color: white;
+        }
+
+        #result {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            textarea {
+                height: 140px;
+            }
+
+            button {
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Fake News Detection System</h1>
+
+    <p>
+        Paste the news message below (supports <b>English, Marathi, Hindi</b>):
+    </p>
+
+    <textarea id="newsInput" placeholder="Paste news here..."></textarea>
+
+    <button class="check-btn" onclick="checkNews()">Check News</button>
+
+    <div id="result"></div>
+
+    <h3>Verify from trusted sources:</h3>
+    <div class="verify-buttons">
+        <button onclick="openGoogleNews()">📰 Google News</button>
+        <button onclick="openPIB()">🏛️ PIB Fact Check</button>
+        <button onclick="openWHO()">🏥 WHO / Govt Health</button>
+    </div>
+</div>
+
+<script>
+function checkNews() {
+    let news = document.getElementById("newsInput").value.toLowerCase();
+    let result = document.getElementById("result");
+
+    let fakeWords = [
+        // English
+        "urgent",
+        "breaking",
+        "share immediately",
+        "click here",
+        "hidden truth",
+        "government hiding",
+        "shocking",
+        "100% true",
+        "forward this",
+        "don’t ignore",
+
+        // Marathi
+        "तात्काळ",
+        "ब्रेकिंग",
+        "लगेच शेअर",
+        "फॉरवर्ड करा",
+        "गुप्त अहवाल",
+        "सरकार लपवत",
+        "100% सत्य",
+        "खळबळजनक",
+        "दुर्लक्ष करू नका",
+
+        // Hindi
+        "तुरंत",
+        "ब्रेकिंग",
+        "तुरंत शेयर",
+        "फॉरवर्ड करें",
+        "गुप्त रिपोर्ट",
+        "सरकार छुपा",
+        "100% सच",
+        "चौंकाने वाला",
+        "इसे नजरअंदाज न करें"
+    ];
+
+    let isFake = false;
+
+    for (let word of fakeWords) {
+        if (news.includes(word)) {
+            isFake = true;
+            break;
+        }
+    }
+
+    if (isFake) {
+        result.style.color = "#c62828";
+        result.style.backgroundColor = "#ffebee";
+        result.innerHTML =
+            "⚠️ Warning: This news looks suspicious or fake. Please verify before sharing.";
+    } else {
+        result.style.color = "#2e7d32";
+        result.style.backgroundColor = "#e8f5e9";
+        result.innerHTML =
+            "✅ This news does not appear suspicious based on basic checks.";
+    }
+}
+
+function openGoogleNews() {
+    window.open("https://news.google.com", "_blank");
+}
+
+function openPIB() {
+    window.open("https://pib.gov.in/PressReleasePage.aspx", "_blank");
+}
+
+function openWHO() {
+    window.open("https://www.who.int", "_blank");
+}
+</script>
+
+</body>
+</html>
